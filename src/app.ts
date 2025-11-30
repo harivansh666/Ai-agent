@@ -43,7 +43,6 @@ const main = async () => {
                 role: "user", content: "Search the database for customers related ID is  6856da39c36f7511906c045f and give me full data of that user"
             }]
         }); 
-
         console.log("Agent Response:");
         console.log(res);
     } catch (error) {
