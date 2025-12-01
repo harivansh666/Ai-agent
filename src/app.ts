@@ -40,7 +40,7 @@ const main = async () => {
 
         const res = await agent.invoke({
             messages: [{
-                role: "user", content: "Search the database for customers related ID is  6856da39c36f7511906c045f and give me full data of that user"
+                role: "user", content: "Search the database for customers name is Pedro Silva and give me full data of that user"
             }]
         }); 
         console.log("Agent Response:");

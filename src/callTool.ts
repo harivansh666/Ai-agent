@@ -10,7 +10,6 @@ export const dbConnect = async (): Promise<void> => {
     } catch (error) {
         console.log(error)
         console.log("while db connecting Error !!!")
-
     }
 }
 
@@ -30,18 +29,29 @@ export const userModel = new mongoose.Schema({
 export const User = mongoose.model("User", userModel)
 
 
-export const GetDbTool = tool(async ({ userid }) => {
+export const GetDbTool = tool(async ({ userid, name }) => {
     console.log("userid: in tool:", userid)
-    const user = await User.findById(userid)
-    console.log(user)
-    return user
-        ? `User found: <${user}>`
-        : "No matching user found in database.";
+    console.log("name: in tool:", name)
+    if (name) {
+        const user = await User.findOne({ fullName: name })
+        return user
+            ? `User found: <${user}>`
+            : "No matching user found in database.";
+
+    }
+    if (userid) {
+        const user = await User.findById(userid)
+        return user
+            ? `User found: <${user}>`
+            : "No matching user found in database.";
+    }
+
 },
     {
         name: "get_user_from_db",
-        description: "Search for a user byMongoDB userid. Use when user provides.",
+        description: "Search for a user byMongoDB userid and fullName. Use when user provides.",
         schema: z.object({
-            userid: z.string().describe("MongoDB ObjectId of the user"),
+            userid: z.string().optional().describe("MongoDB ObjectId of the user"),
+            name: z.string().optional().describe("name of user"),
         })
     })
