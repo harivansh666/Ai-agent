@@ -1,5 +1,5 @@
 dbConnect()
-import { dbConnect, GetDbTool, User } from "./callTool.ts";
+import { dbConnect, GetAllUsers, GetDbTool } from "./callTool.ts";
 dotenv.config()
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import dotenv from "dotenv";
@@ -7,22 +7,6 @@ import { createAgent, tool } from "langchain";
 import z from "zod";
 
 console.log(process.env.GOOGLE_API_KEY)
-
-// const GetDbTool = tool(async ({ userid }) => {
-//     console.log("userid: in tool:", userid)
-//     const user = await User.findById(userid)
-//     console.log(user)
-//     return user
-//         ? `User found: <${user.email}>`
-//         : "No matching user found in database.";
-// },
-//     {
-//         name: "get_user_from_db",
-//         description: "Search for a user byMongoDB userid. Use when user provides.",
-//         schema: z.object({
-//             userid: z.string().describe("MongoDB ObjectId of the user"),
-//         })
-//     })
 
 const model = new ChatGoogleGenerativeAI({
     model: "gemini-2.5-flash-lite",
@@ -32,7 +16,7 @@ const model = new ChatGoogleGenerativeAI({
 
 const agent = createAgent({
     model: model,
-    tools: [GetDbTool]
+    tools: [GetDbTool, GetAllUsers]
 })
 
 const main = async () => {
@@ -40,9 +24,10 @@ const main = async () => {
 
         const res = await agent.invoke({
             messages: [{
-                role: "user", content: "Search the database for customers name is Pedro Silva and give me full data of that user"
+                // role: "user", content: "Search the database for customers name is Pedro Silva and give me full data of that user"
+                role: "user", content: "i want users who exist in my database"
             }]
-        }); 
+        });
         console.log("Agent Response:");
         console.log(res);
     } catch (error) {
